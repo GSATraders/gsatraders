@@ -78,7 +78,7 @@ export default function AboutPage() {
               About GSA Traders
             </p>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
-              Seafood wholesale, processing, and export since 1989
+              Seafood wholesale, <span className="text-[#93C4E0]">processing, and export since 1989</span>
             </h1>
             <p className="text-lg text-white/65 leading-relaxed max-w-2xl">
               GSA Traders was founded by Gino and Susan Asaro in Cape Town. Over more than three decades the business has grown into an established seafood wholesale, processing, and export operation supplying local and international buyers.

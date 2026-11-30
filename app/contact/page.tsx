@@ -43,7 +43,7 @@ export default function ContactPage() {
               Get in touch
             </p>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
-              Speak to our sales team
+              Speak to our <span className="text-[#93C4E0]">sales team</span>
             </h1>
             <p className="text-lg text-white/65 leading-relaxed">
               Our sales team can discuss product availability, pricing, volumes, pack formats, and delivery. Fill in the form or call your nearest office directly.
