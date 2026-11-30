@@ -16,7 +16,7 @@ const branches = [
     email: "sales@gsatraders.co.za",
     hours: "Monday–Friday: 07:00–17:00",
     note: "Processing facility and head office",
-    mapPlaceholder: "/images/hero/cape-town-map.jpg",
+    mapQuery: "GSA Traders Cape Town, Western Cape, South Africa",
   },
   {
     name: "KwaZulu-Natal",
@@ -25,7 +25,7 @@ const branches = [
     email: "kzn@gsatraders.co.za",
     hours: "Monday–Friday: 07:30–17:00",
     note: "Distribution and sales office",
-    mapPlaceholder: "/images/hero/kzn-map.jpg",
+    mapQuery: "GSA Traders Durban, KwaZulu-Natal, South Africa",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
   return (
     <>
       {/* ─── PAGE HERO ─── */}
-      <section className="pt-32 pb-16 bg-[#0D1F3C] relative overflow-hidden">
+      <section className="pt-32 pb-28 md:pb-32 bg-[#0D1F3C] relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.05]"
           style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
         />
@@ -50,6 +50,11 @@ export default function ContactPage() {
             </p>
           </div>
         </div>
+        <div className="absolute bottom-0 left-0 right-0" aria-hidden="true">
+          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
+            <path d="M0 56C240 8 420 8 600 40C780 72 960 88 1140 56C1260 36 1360 16 1440 24V96H0Z" fill="#FAFCFE" />
+          </svg>
+        </div>
       </section>
 
       {/* ─── BRANCHES ─── */}
@@ -59,20 +64,16 @@ export default function ContactPage() {
             {branches.map((branch) => (
               <div
                 key={branch.name}
-                className="rounded-2xl bg-white border border-[#EBF5FB] shadow-[0_2px_16px_rgba(13,31,60,0.06)] overflow-hidden"
+                className="rounded-3xl bg-white border border-[#EBF5FB] shadow-[0_2px_16px_rgba(13,31,60,0.06)] overflow-hidden"
               >
-                {/* Map placeholder */}
-                <div className="h-44 bg-[#EBF5FB] border-b border-[#D6EBF7] flex items-center justify-center relative">
-                  {/*
-                    IMAGE PLACEHOLDER:
-                    Replace with: <Image src={branch.mapPlaceholder} alt={`${branch.name} location`} fill className="object-cover" />
-                    Or embed a Google Maps iframe
-                  */}
-                  <div className="text-center text-[#2980B9]/30">
-                    <MapPin size={28} className="mx-auto mb-2 text-[#2980B9]/30" />
-                    <p className="text-xs font-medium">{branch.name}: Location</p>
-                    <p className="text-[10px] mt-0.5 font-mono text-[#2980B9]/25">{branch.mapPlaceholder}</p>
-                  </div>
+                <div className="relative h-44">
+                  <iframe
+                    title={`${branch.name} location on Google Maps`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(branch.mapQuery)}&output=embed`}
+                    className="h-full w-full border-0 border-b border-[#D6EBF7]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
 
                 <div className="p-6">
@@ -150,7 +151,7 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              <div className="mt-8 p-5 rounded-xl bg-[#FAFCFE] border border-[#EBF5FB]">
+              <div className="mt-8 p-5 rounded-2xl bg-[#FAFCFE] border border-[#EBF5FB]">
                 <p className="text-xs text-[#0D1F3C]/50 leading-relaxed">
                   We typically respond to all enquiries within one business day. For urgent requirements, please call our Cape Town office directly.
                 </p>
@@ -158,7 +159,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right: form */}
-            <div className="p-8 rounded-2xl bg-[#FAFCFE] border border-[#EBF5FB] shadow-[0_2px_20px_rgba(13,31,60,0.07)]">
+            <div className="p-8 rounded-3xl bg-[#FAFCFE] border border-[#EBF5FB] shadow-[0_2px_20px_rgba(13,31,60,0.07)]">
               <ContactForm />
             </div>
           </div>

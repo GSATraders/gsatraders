@@ -26,8 +26,10 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+    const closeMenu = () => setMobileOpen(false);
+    window.addEventListener("popstate", closeMenu);
+    return () => window.removeEventListener("popstate", closeMenu);
+  }, []);
 
   return (
     <header
@@ -38,15 +40,21 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="relative flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center group">
+          <Link
+            href="/#top"
+            onClick={() => {
+              if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="flex items-center group shrink-0"
+          >
             <Image
               src="/images/logo/gsa-logo.png"
               alt="GSA Traders"
               width={120}
               height={72}
-              className="h-12 md:h-14 w-auto object-contain"
+              className={`${scrolled ? "h-[62px] md:h-[78px]" : "h-[48px] md:h-[56px]"} w-auto object-contain transition-all duration-300`}
               priority
             />
           </Link>
@@ -59,7 +67,7 @@ export default function Header() {
                 <Link
                   key={href}
                   href={href}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                     active
                       ? "text-[#1A5276] bg-[#EBF5FB]"
                       : "text-[#0D1F3C]/75 hover:text-[#1A5276] hover:bg-[#EBF5FB]"
@@ -78,7 +86,7 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="/contact"
-              className="text-sm font-semibold px-5 py-2.5 rounded-md bg-[#0D1F3C] text-white hover:bg-[#1A5276] transition-colors"
+              className="text-sm font-semibold px-5 py-2.5 rounded-lg bg-[#0D1F3C] text-white hover:bg-[#1A5276] transition-colors"
             >
               Speak to Sales
             </Link>
@@ -86,7 +94,7 @@ export default function Header() {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden p-2 rounded-md text-[#0D1F3C] hover:bg-[#EBF5FB] transition-colors"
+            className="md:hidden p-2 rounded-lg text-[#0D1F3C] hover:bg-[#EBF5FB] transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation"
           >
@@ -105,7 +113,8 @@ export default function Header() {
                 <Link
                   key={href}
                   href={href}
-                  className={`px-4 py-3 rounded-md text-sm font-medium transition-colors ${
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     active
                       ? "text-[#1A5276] bg-[#EBF5FB]"
                       : "text-[#0D1F3C]/80 hover:bg-[#EBF5FB]"
@@ -118,7 +127,8 @@ export default function Header() {
             <div className="pt-2 pb-1 border-t border-gray-100 mt-1">
               <Link
                 href="/contact"
-                className="block text-center text-sm font-semibold px-4 py-3 rounded-md bg-[#0D1F3C] text-white hover:bg-[#1A5276]"
+                onClick={() => setMobileOpen(false)}
+                className="block text-center text-sm font-semibold px-4 py-3 rounded-lg bg-[#0D1F3C] text-white hover:bg-[#1A5276]"
               >
                 Speak to Sales
               </Link>

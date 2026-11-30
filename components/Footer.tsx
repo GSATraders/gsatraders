@@ -23,19 +23,17 @@ export default function Footer() {
     <footer className="bg-[#0D1F3C] text-white">
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand column */}
-          <div className="lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <div className="mb-4">
-              <div className="inline-block bg-white rounded-xl px-3 py-2">
-                <Image
-                  src="/images/logo/gsa-logo.png"
-                  alt="GSA Traders"
-                  width={110}
-                  height={66}
-                  className="h-10 w-auto object-contain"
-                />
-              </div>
+              <Image
+                src="/images/logo/gsa-logo.png"
+                alt="GSA Traders"
+                width={110}
+                height={66}
+                className="h-10 w-auto object-contain"
+              />
               <div className="text-[#93C4E0] text-xs tracking-widest uppercase mt-2">
                 Est. 1989
               </div>
@@ -99,26 +97,24 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h4 className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-4">
               Contact
             </h4>
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5">
                 <MapPin size={14} className="text-[#93C4E0] mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-white/70">
-                  Cape Town, Western Cape
-                  <br />
-                  South Africa
-                </span>
+                <Link href="/contact" className="text-sm text-white/70 hover:text-white transition-colors">
+                  4 Daytona Close, Killarney Gardens, Cape Town, South Africa
+                </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone size={14} className="text-[#93C4E0] flex-shrink-0" />
                 <a
-                  href="tel:+27215551234"
+                  href="tel:+27215562223"
                   className="text-sm text-white/70 hover:text-white transition-colors"
                 >
-                  +27 (0)21 555 1234
+                  +27 (0)21 556 2223
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
