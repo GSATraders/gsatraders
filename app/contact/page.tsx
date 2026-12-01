@@ -14,7 +14,7 @@ const branches = [
     address: "Cape Town, Western Cape, South Africa",
     phone: "+27 (0)21 555 1234",
     email: "sales@gsatraders.co.za",
-    hours: ["Monday–Friday: 07:00–17:00"],
+    hours: ["Monday–Thursday: 08:00–17:00", "Friday: 08:00–15:30"],
     note: "Processing facility and head office",
     mapQuery: "GSA Traders Cape Town, Western Cape, South Africa",
   },
