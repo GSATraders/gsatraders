@@ -109,7 +109,7 @@ export default function ProductImageCarousel() {
               aria-roledescription="slide"
               aria-label={`${slideIndex + 1} of ${slideCount}`}
               aria-hidden={slideIndex !== index}
-              className="relative aspect-[4/3] w-full shrink-0 sm:aspect-[16/8]"
+              className="relative aspect-[4/3] w-full shrink-0 bg-[#0D1F3C] sm:aspect-[16/8]"
             >
               <Image
                 src={slide.src}
@@ -117,7 +117,7 @@ export default function ProductImageCarousel() {
                 fill
                 sizes="(min-width: 1024px) 896px, 100vw"
                 priority={slideIndex === 0}
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           ))}
