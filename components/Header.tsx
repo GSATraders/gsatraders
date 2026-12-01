@@ -50,11 +50,11 @@ export default function Header() {
             className="flex items-center group shrink-0"
           >
             <Image
-              src="/images/logo/gsa-logo.png"
+              src="/images/logo/gsa-traders-logo.webp"
               alt="GSA Traders"
               width={120}
-              height={72}
-              className={`${scrolled ? "h-[62px] md:h-[78px]" : "h-[48px] md:h-[56px]"} w-auto object-contain transition-all duration-300`}
+              height={83}
+              className={`${scrolled ? "h-[62px] md:h-[78px]" : "h-[56px] md:h-[64px]"} w-auto object-contain transition-all duration-300`}
               priority
             />
           </Link>
