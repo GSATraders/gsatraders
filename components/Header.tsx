@@ -67,13 +67,15 @@ export default function Header() {
                 <Link
                   key={href}
                   href={href}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
+                  className={`group relative px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                     active
                       ? "text-[#1A5276] bg-[#EBF5FB]"
                       : "text-[#0D1F3C]/75 hover:text-[#1A5276] hover:bg-[#EBF5FB]"
                   }`}
                 >
-                  {label}
+                  <span className="inline-block transition-transform duration-150 group-hover:scale-105 group-focus-visible:scale-105">
+                    {label}
+                  </span>
                   {active && (
                     <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#2980B9] rounded-full" />
                   )}
@@ -114,13 +116,15 @@ export default function Header() {
                   key={href}
                   href={href}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  className={`group px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     active
                       ? "text-[#1A5276] bg-[#EBF5FB]"
                       : "text-[#0D1F3C]/80 hover:bg-[#EBF5FB]"
                   }`}
                 >
-                  {label}
+                  <span className="inline-block transition-transform duration-150 group-hover:scale-105 group-focus-visible:scale-105">
+                    {label}
+                  </span>
                 </Link>
               );
             })}
