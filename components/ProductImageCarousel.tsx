@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const slides = [
   {
@@ -63,98 +62,113 @@ const slides = [
   },
 ];
 
-const AUTOPLAY_INTERVAL_MS = 6000;
+const SCROLL_SPEED_PX_PER_SECOND = 68;
+const STOP_EASING_SECONDS = 0.14;
+const START_EASING_SECONDS = 0.35;
 
 export default function ProductImageCarousel() {
-  const [index, setIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const slideCount = slides.length;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const firstSetRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const speedRef = useRef(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPausedByClick, setIsPausedByClick] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isPaused || prefersReducedMotion) return;
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updateMotionPreference();
+    mediaQuery.addEventListener("change", updateMotionPreference);
+    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
+  }, []);
 
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % slideCount);
-    }, AUTOPLAY_INTERVAL_MS);
+  const isPaused = isHovered || isPausedByClick || prefersReducedMotion;
 
-    return () => window.clearInterval(timer);
-  }, [isPaused, slideCount]);
+  useEffect(() => {
+    const track = trackRef.current;
+    const firstSet = firstSetRef.current;
+    if (!track || !firstSet) return;
 
-  const goTo = (next: number) => setIndex((next + slideCount) % slideCount);
+    let animationFrame = 0;
+    let previousTime = performance.now();
+
+    const animate = (now: number) => {
+      const deltaSeconds = Math.min((now - previousTime) / 1000, 0.05);
+      previousTime = now;
+
+      const targetSpeed = isPaused ? 0 : SCROLL_SPEED_PX_PER_SECOND;
+      const easingSeconds = isPaused ? STOP_EASING_SECONDS : START_EASING_SECONDS;
+      const easing = 1 - Math.exp(-deltaSeconds / easingSeconds);
+      speedRef.current += (targetSpeed - speedRef.current) * easing;
+
+      const loopWidth = firstSet.getBoundingClientRect().width;
+      if (loopWidth > 0) {
+        offsetRef.current = (offsetRef.current + speedRef.current * deltaSeconds) % loopWidth;
+        track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+      }
+
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    animationFrame = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [isPaused]);
+
+  const togglePause = () => setIsPausedByClick((paused) => !paused);
 
   return (
     <section
-      aria-roledescription="carousel"
-      aria-label="Product and facility photos"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setIsPaused(false);
-        }
-      }}
-      className="mx-auto w-full max-w-4xl"
+      aria-label="Product photos"
+      aria-roledescription="continuous photo carousel"
+      className="mx-auto w-full overflow-hidden"
     >
-      <div className="relative overflow-hidden rounded-2xl shadow-lg">
-        <div
-          className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {slides.map((slide, slideIndex) => (
+      <div
+        className="relative overflow-hidden py-2"
+        role="group"
+        aria-label={`Continuously scrolling product photos. ${isPaused ? "Paused" : "Playing"}. Hover to pause, or click or tap to toggle.`}
+        tabIndex={0}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={togglePause}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            togglePause();
+          }
+        }}
+      >
+        <div ref={trackRef} className="flex w-max will-change-transform">
+          {[0, 1].map((copyIndex) => (
             <div
-              key={slide.src}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${slideIndex + 1} of ${slideCount}`}
-              aria-hidden={slideIndex !== index}
-              className="relative aspect-[4/3] w-full shrink-0 bg-[#0D1F3C] sm:aspect-[16/8]"
+              key={copyIndex}
+              ref={copyIndex === 0 ? firstSetRef : undefined}
+              className="flex shrink-0 items-center gap-5 pr-5 sm:gap-7 sm:pr-7"
+              aria-hidden={copyIndex === 1}
             >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                sizes="(min-width: 1024px) 896px, 100vw"
-                priority={slideIndex === 0}
-                className="object-contain"
-              />
+              {slides.map((slide, slideIndex) => (
+                <div
+                  key={`${copyIndex}-${slide.src}`}
+                  className="relative h-44 w-60 shrink-0 sm:h-56 sm:w-72"
+                >
+                  <Image
+                    src={slide.src}
+                    alt={copyIndex === 0 ? slide.alt : ""}
+                    fill
+                    sizes="(min-width: 640px) 288px, 240px"
+                    priority={copyIndex === 0 && slideIndex === 0}
+                    className="select-none object-contain"
+                    draggable={false}
+                  />
+                </div>
+              ))}
             </div>
           ))}
         </div>
-
-        <button
-          type="button"
-          onClick={() => goTo(index - 1)}
-          aria-label="Previous photo"
-          className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/95 p-2 text-[#0D1F3C] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2980B9] sm:left-4"
-        >
-          <ChevronLeft size={20} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => goTo(index + 1)}
-          aria-label="Next photo"
-          className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/95 p-2 text-[#0D1F3C] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2980B9] sm:right-4"
-        >
-          <ChevronRight size={20} aria-hidden="true" />
-        </button>
       </div>
-
-      <div className="mt-4 flex justify-center gap-2">
-        {slides.map((slide, slideIndex) => (
-          <button
-            key={slide.src}
-            type="button"
-            onClick={() => goTo(slideIndex)}
-            aria-label={`Show photo ${slideIndex + 1}`}
-            aria-current={slideIndex === index ? "true" : undefined}
-            className={`h-2.5 rounded-full bg-[#2980B9] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2980B9] ${
-              slideIndex === index ? "w-6" : "w-2.5 opacity-30 hover:opacity-60"
-            }`}
-          />
-        ))}
-      </div>
+      <p className="sr-only" aria-live="polite">
+        Photo strip {isPaused ? "paused" : "playing"}. Activate the strip to toggle playback.
+      </p>
     </section>
   );
 }
