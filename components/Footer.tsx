@@ -120,10 +120,10 @@ export default function Footer() {
               <li className="flex items-center gap-2.5">
                 <Mail size={14} className="text-[#93C4E0] flex-shrink-0" />
                 <a
-                  href="mailto:sales@gsatraders.co.za"
+                  href="mailto:info@gsatraders.co.za"
                   className="text-sm text-white/70 hover:text-white transition-colors"
                 >
-                  sales@gsatraders.co.za
+                  info@gsatraders.co.za
                 </a>
               </li>
             </ul>
