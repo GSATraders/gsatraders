@@ -78,7 +78,7 @@ export default function ProcessingPage() {
               Processing and cold-chain
             </p>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
-              A serious processing facility, built for buyer requirements
+              A serious <span className="text-[#93C4E0]">processing facility, built for buyer requirements</span>
             </h1>
             <p className="text-lg text-white/65 leading-relaxed max-w-2xl">
               Our Cape Town processing facility is where raw material becomes market-ready product. We cut, grade, portion, freeze, and package seafood to specification for restaurants, retailers, wholesalers, and export buyers.

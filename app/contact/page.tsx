@@ -14,7 +14,7 @@ const branches = [
     address: "Cape Town, Western Cape, South Africa",
     phone: "+27 (0)21 555 1234",
     email: "sales@gsatraders.co.za",
-    hours: "Monday–Friday: 07:00–17:00",
+    hours: ["Monday–Thursday: 08:00–17:00", "Friday: 08:00–15:30"],
     note: "Processing facility and head office",
     mapQuery: "GSA Traders Cape Town, Western Cape, South Africa",
   },
@@ -23,7 +23,7 @@ const branches = [
     address: "Durban, KwaZulu-Natal, South Africa",
     phone: "+27 (0)31 555 5678",
     email: "kzn@gsatraders.co.za",
-    hours: "Monday–Friday: 07:30–17:00",
+    hours: ["Monday–Thursday: 07:00 – 16:00", "Friday: 07:00 – 15:00"],
     note: "Distribution and sales office",
     mapQuery: "GSA Traders Durban, KwaZulu-Natal, South Africa",
   },
@@ -43,7 +43,7 @@ export default function ContactPage() {
               Get in touch
             </p>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
-              Speak to our sales team
+              Speak to our <span className="text-[#93C4E0]">sales team</span>
             </h1>
             <p className="text-lg text-white/65 leading-relaxed">
               Our sales team can discuss product availability, pricing, volumes, pack formats, and delivery. Fill in the form or call your nearest office directly.
@@ -108,7 +108,11 @@ export default function ContactPage() {
                     </li>
                     <li className="flex items-center gap-3">
                       <Clock size={14} className="text-[#2980B9] flex-shrink-0" />
-                      <span className="text-sm text-[#0D1F3C]/70">{branch.hours}</span>
+                      <div className="text-sm text-[#0D1F3C]/70">
+                        {branch.hours.map((line) => (
+                          <p key={line}>{line}</p>
+                        ))}
+                      </div>
                     </li>
                   </ul>
                 </div>

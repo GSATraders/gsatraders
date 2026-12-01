@@ -31,7 +31,7 @@ export default function ProductsPage() {
               Product Range
             </p>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
-              Seafood categories across local and international species
+              Seafood categories <span className="text-[#93C4E0]">across local and international species</span>
             </h1>
             <p className="text-lg text-white/65 leading-relaxed">
               We source and supply hake, squid, tuna, soles, game fish, mussels, octopus, crustaceans and freshwater species from local and international origins. All product is processed and packed to specification at our Cape Town facility.

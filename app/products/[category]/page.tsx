@@ -57,6 +57,7 @@ export default async function CategoryPage({ params }: PageProps) {
   if (!cat) notFound();
 
   const otherCategories = productCategories.filter((c) => c.slug !== category).slice(0, 4);
+  const [categoryLead, ...categoryHighlight] = cat.name.split(" ");
 
   return (
     <>
@@ -82,7 +83,7 @@ export default async function CategoryPage({ params }: PageProps) {
                 Product Category
               </p>
               <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-3">
-                {cat.name}
+                {categoryLead}{categoryHighlight.length > 0 && <> <span className="text-[#93C4E0]">{categoryHighlight.join(" ")}</span></>}
               </h1>
               <p className="text-lg text-white/65 leading-relaxed max-w-2xl">
                 {cat.description}
