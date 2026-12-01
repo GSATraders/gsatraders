@@ -28,11 +28,11 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <div className="mb-4">
               <Image
-                src="/images/logo/gsa-logo.png"
+                src="/images/logo/gsa-traders-logo.webp"
                 alt="GSA Traders"
-                width={110}
-                height={66}
-                className="h-10 w-auto object-contain"
+                width={120}
+                height={83}
+                className="h-12 w-auto object-contain"
               />
               <div className="text-[#93C4E0] text-xs tracking-widest uppercase mt-2">
                 Est. 1989
@@ -120,10 +120,10 @@ export default function Footer() {
               <li className="flex items-center gap-2.5">
                 <Mail size={14} className="text-[#93C4E0] flex-shrink-0" />
                 <a
-                  href="mailto:sales@gsatraders.co.za"
+                  href="mailto:info@gsatraders.co.za"
                   className="text-sm text-white/70 hover:text-white transition-colors"
                 >
-                  sales@gsatraders.co.za
+                  info@gsatraders.co.za
                 </a>
               </li>
             </ul>

@@ -51,9 +51,9 @@ const facilityImages = [
   { src: "/images/facility/facility-exterior-2.jpg", alt: "GSA Traders facility and delivery fleet, Cape Town" },
   { src: "/images/facility/fleet-trucks.jpg", alt: "GSA Traders branded delivery fleet" },
   { src: "/images/facility/team-photo.jpg", alt: "GSA Traders team, Cape Town" },
-  { src: "/images/products/hake-fillets-pack.jpg", alt: "GSA Ocean Products hake fillets 500g" },
-  { src: "/images/products/calamari-tubes-pack.jpg", alt: "GSA Ocean Products calamari tubes and tentacles" },
-  { src: "/images/products/tuna-steaks-pack.jpg", alt: "GSA Ocean Products tuna steaks 1kg" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_qr2akeqr2akeqr2a-AL9dz37fZ80hpmt0haLhAKPStj3g5O.png", alt: "Vacuum-packed hake fillets, 500 g" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Calamari%20Tubes%20and%20Tentacles%20500g-cs0PUWjBjZZC7sNExtzz391AO0T5tn.png", alt: "Pack of calamari tubes and tentacles, 500 g" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Tuna%20Steaks%201kg%20VP-tG3hay24R7iiJZlnd3HBg8wXue48RH.png", alt: "Vacuum-packed tuna steaks, 1 kg" },
 ];
 
 const exportMarkets = [
