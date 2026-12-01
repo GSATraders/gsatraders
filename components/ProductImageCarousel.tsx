@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const slides = [
   {
@@ -71,7 +71,15 @@ export default function ProductImageCarousel() {
   const firstSetRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const speedRef = useRef(0);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startOffset: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [isPausedByClick, setIsPausedByClick] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -83,7 +91,7 @@ export default function ProductImageCarousel() {
     return () => mediaQuery.removeEventListener("change", updateMotionPreference);
   }, []);
 
-  const isPaused = isHovered || isPausedByClick || prefersReducedMotion;
+  const isPaused = isHovered || isDragging || isPausedByClick || prefersReducedMotion;
 
   useEffect(() => {
     const track = trackRef.current;
@@ -117,6 +125,59 @@ export default function ProductImageCarousel() {
 
   const togglePause = () => setIsPausedByClick((paused) => !paused);
 
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startOffset: offsetRef.current,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const distance = event.clientX - drag.startX;
+    if (Math.abs(distance) > 4) drag.moved = true;
+    if (!drag.moved) return;
+
+    const loopWidth = firstSetRef.current?.getBoundingClientRect().width ?? 0;
+    if (loopWidth === 0) return;
+
+    offsetRef.current = ((drag.startOffset - distance) % loopWidth + loopWidth) % loopWidth;
+    speedRef.current = 0;
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+    }
+  };
+
+  const finishPointerInteraction = (event: PointerEvent<HTMLDivElement>, canceled = false) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    dragRef.current = null;
+    setIsDragging(false);
+    if (drag.moved && !canceled) {
+      suppressClickRef.current = true;
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 500);
+    }
+  };
+
+  const handleClick = () => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    togglePause();
+  };
+
   return (
     <section
       aria-label="Product photos"
@@ -124,13 +185,17 @@ export default function ProductImageCarousel() {
       className="mx-auto w-full overflow-hidden"
     >
       <div
-        className="relative overflow-hidden py-2"
+        className="relative touch-pan-y cursor-grab select-none overflow-hidden py-2 active:cursor-grabbing"
         role="group"
-        aria-label={`Continuously scrolling product photos. ${isPaused ? "Paused" : "Playing"}. Hover to pause, or click or tap to toggle.`}
+        aria-label={`Continuously scrolling product photos. ${isPaused ? "Paused" : "Playing"}. Hover to pause, drag to scroll, or click or tap to toggle.`}
         tabIndex={0}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={togglePause}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={(event) => finishPointerInteraction(event)}
+        onPointerCancel={(event) => finishPointerInteraction(event, true)}
+        onClick={handleClick}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
@@ -143,7 +208,7 @@ export default function ProductImageCarousel() {
             <div
               key={copyIndex}
               ref={copyIndex === 0 ? firstSetRef : undefined}
-              className="flex shrink-0 items-center gap-5 pr-5 sm:gap-7 sm:pr-7"
+              className="flex shrink-0 items-center gap-6 pr-6"
               aria-hidden={copyIndex === 1}
             >
               {slides.map((slide, slideIndex) => (
