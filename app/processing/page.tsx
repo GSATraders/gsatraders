@@ -15,13 +15,10 @@ const capabilities = [
   "Cutting, portioning, and trimming to buyer specification",
   "Skinning and filleting: hake, kingklip, soles, game fish, and more",
   "Grading by size and weight across all product categories",
-  "Cleaning and processing of cephalopods (squid, octopus, cuttlefish)",
-  "Crustacean processing: tails, cooked, IQF, block frozen",
-  "Retail and food service portion control packaging",
-  "IQF (Individually Quick Frozen) and block-frozen processing",
-  "Custom label and own-brand packaging support",
-  "Vacuum packing and modified atmosphere packaging",
-  "Temperature-controlled handling throughout",
+  "Cephalopod cleaning and processing (squid, octopus)",
+  "Crustacean processing: tails, IQF, block frozen",
+  "Vacuum packing, IQF (Individually Quick Frozen) and block-frozen processing",
+  "Custom label and own-brand packaging retail and food service support",
 ];
 
 const coldChain = [
@@ -60,7 +57,7 @@ const exportMarkets = [
   { region: "European Union", detail: "EU market compliant; required documentation and traceability supported" },
   { region: "United States", detail: "FDA-registered; HACCP-aligned processing for US import requirements" },
   { region: "Asia-Pacific", detail: "Experience supplying to Japanese, Korean, and Chinese markets" },
-  { region: "Middle East", detail: "Halal-compliant processing available on request" },
+  { region: "Middle East", detail: "Halal-compliant processing" },
   { region: "Domestic (South Africa)", detail: "Wholesale supply to Western Cape and KZN, with nationwide distribution support" },
 ];
 
@@ -122,7 +119,7 @@ export default function ProcessingPage() {
               <h3 className="text-sm font-bold text-[#0D1F3C] mb-4 tracking-wide">
                 Processing capabilities
               </h3>
-              <div className="space-y-2.5">
+              <div className="space-y-4">
                 {capabilities.map((cap, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle size={15} className="text-[#2980B9] flex-shrink-0 mt-0.5" />
@@ -145,9 +142,6 @@ export default function ProcessingPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-[#0D1F3C] tracking-tight">
               Inside our Cape Town processing facility
             </h2>
-            <p className="text-sm text-[#0D1F3C]/50 mt-2">
-              Placeholder images. Replace with actual facility photography.
-            </p>
           </div>
           <ImageGallery images={facilityImages} columns={3} />
         </div>
@@ -161,10 +155,10 @@ export default function ProcessingPage() {
               Cold-chain reliability
             </p>
             <h2 className="text-3xl font-bold text-[#0D1F3C] tracking-tight mb-4">
-              Temperature-controlled from facility to delivery
+              Temperature-controlled from quayside to delivery
             </h2>
             <p className="text-base text-[#0D1F3C]/60 leading-relaxed">
-              Cold-chain integrity is a basic requirement of this business. Product temperature is maintained from the processing floor through to delivery, and our logistics procedures are set up accordingly.
+              Cold-chain integrity is a basic requirement of this business. Product temperature is maintained from the processing floor through to delivery.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
