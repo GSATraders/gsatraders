@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import GlassLinkButton from "@/components/GlassLinkButton";
 
 export default function NotFound() {
   return (
@@ -9,10 +9,13 @@ export default function NotFound() {
       <p className="text-base text-[#0D1F3C]/60 max-w-md mb-8">
         The page you&apos;re looking for doesn&apos;t exist or may have moved.
       </p>
-      <GlassLinkButton href="/" material="tinted" size="lg" className="rounded-2xl bg-[#0D1F3C] text-white hover:bg-[#1A5276]">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D1F3C] text-white text-sm font-semibold rounded-2xl hover:bg-[#1A5276] transition-colors"
+      >
         <ArrowLeft size={14} />
         Back to home
-      </GlassLinkButton>
+      </Link>
     </div>
   );
 }

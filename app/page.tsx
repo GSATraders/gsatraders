@@ -15,8 +15,6 @@ import CTASection from "@/components/CTASection";
 import CertificationStrip from "@/components/CertificationStrip";
 import TrustBadge from "@/components/TrustBadge";
 import { productCategories } from "@/lib/products";
-import GlassLinkButton from "@/components/GlassLinkButton";
-import { GlassCard } from "@/components/liquid-glass/glass-card";
 
 export const metadata: Metadata = {
   title: "Seafood wholesale, processing, import and export | Cape Town",
@@ -102,10 +100,13 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <GlassLinkButton href="/products" material="tinted" size="lg" className="rounded-2xl bg-[#2980B9] text-white hover:bg-[#1A5276]">
+              <Link
+                href="/products"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#2980B9] text-white font-semibold rounded-2xl hover:bg-[#1A5276] transition-colors text-sm"
+              >
                 View product range
                 <ArrowRight size={16} />
-              </GlassLinkButton>
+              </Link>
             </div>
           </div>
         </div>
@@ -184,10 +185,10 @@ export default function HomePage() {
                   className="object-cover"
                 />
               </div>
-              <GlassCard material="tinted" className="absolute -bottom-4 -right-4 rounded-3xl bg-[#0D1F3C] px-5 py-4 text-white">
+              <div className="absolute -bottom-4 -right-4 bg-[#0D1F3C] text-white px-5 py-4 rounded-3xl shadow-xl">
                 <div className="text-2xl font-bold">35+</div>
-                <div className="mt-0.5 text-xs text-white/70">Years operating</div>
-              </GlassCard>
+                <div className="text-xs text-white/60 mt-0.5">Years operating</div>
+              </div>
             </div>
 
             <div>

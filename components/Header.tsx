@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
-import GlassLinkButton from "@/components/GlassLinkButton";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -87,9 +86,12 @@ export default function Header() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <GlassLinkButton href="/contact" material="tinted" size="md" className="rounded-lg bg-[#0D1F3C] text-white hover:bg-[#1A5276]">
+            <Link
+              href="/contact"
+              className="text-sm font-semibold px-5 py-2.5 rounded-lg bg-[#0D1F3C] text-white hover:bg-[#1A5276] transition-colors"
+            >
               Speak to Sales
-            </GlassLinkButton>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -127,9 +129,13 @@ export default function Header() {
               );
             })}
             <div className="pt-2 pb-1 border-t border-gray-100 mt-1">
-              <GlassLinkButton href="/contact" onClick={() => setMobileOpen(false)} material="tinted" size="md" className="w-full rounded-lg bg-[#0D1F3C] text-white hover:bg-[#1A5276]">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="block text-center text-sm font-semibold px-4 py-3 rounded-lg bg-[#0D1F3C] text-white hover:bg-[#1A5276]"
+              >
                 Speak to Sales
-              </GlassLinkButton>
+              </Link>
             </div>
           </nav>
         </div>

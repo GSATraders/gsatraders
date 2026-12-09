@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Package } from "lucide-react";
-import GlassLinkButton from "@/components/GlassLinkButton";
 import CTASection from "@/components/CTASection";
 import { productCategories } from "@/lib/products";
 import { SeafoodIcon } from "@/components/SeafoodIcons";
@@ -121,10 +120,13 @@ export default async function CategoryPage({ params }: PageProps) {
                 Contact us to confirm current stock, preferred packaging, and pricing.
               </p>
             </div>
-            <GlassLinkButton href="/contact" material="tinted" size="md" className="hidden rounded-xl bg-[#0D1F3C] text-white hover:bg-[#1A5276] sm:inline-flex">
+            <Link
+              href="/contact"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D1F3C] text-white text-sm font-semibold rounded-xl hover:bg-[#1A5276] transition-colors"
+            >
               Enquire now
               <ArrowRight size={14} />
-            </GlassLinkButton>
+            </Link>
           </div>
 
           <div className="bg-white rounded-3xl border border-[#EBF5FB] overflow-hidden shadow-[0_2px_16px_rgba(13,31,60,0.06)]">
