@@ -60,10 +60,13 @@ function FlatfishIcon({ size = 24, className = "" }: IconProps) {
 function GameFishIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M3 12C4 8 7.5 6.5 12 6.5C15 6.5 16.5 9 17 12C16.5 15 15 17.5 12 17.5C7.5 17.5 4 16 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M16.8 12L21 8.5V15.5L16.8 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
-      <path d="M7.5 7.2L8.8 4.5L10.8 6.6" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
-      <circle cx="6.5" cy="11" r="1" fill="currentColor"/>
+      <path d="M2.5 12C4 8.2 7.6 6.7 12.4 6.7C15.2 6.7 17 8.5 17.5 12C17 15.5 15.2 17.3 12.4 17.3C7.6 17.3 4 15.8 2.5 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M17.2 12L21.5 8.1V15.9L17.2 12Z" fill="currentColor" opacity="0.32" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M7 7.8L8.8 3.5L10 6.8L12 4.5L13 7" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M8.8 16.6L10.4 19.5L12.2 17.2" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M11.5 11.8C13 11 14.5 11 16 11.8" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M5.4 11.1C5.4 11.1 6.3 10.5 7.2 11.1" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <circle cx="5.2" cy="10.2" r="0.9" fill="currentColor"/>
     </svg>
   );
 }
