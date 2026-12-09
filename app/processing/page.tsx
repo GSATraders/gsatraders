@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRight, CheckCircle, Thermometer, Award, Layers } from "lucide-react";
+import GlassLinkButton from "@/components/GlassLinkButton";
 import CTASection from "@/components/CTASection";
 import CertificationStrip from "@/components/CertificationStrip";
 import ImageGallery from "@/components/ImageGallery";
@@ -106,13 +106,10 @@ export default function ProcessingPage() {
               <p className="text-base text-[#0D1F3C]/65 leading-relaxed mb-8">
                 Our team has hands-on experience across multiple species and product categories. We know the difference between a 150g restaurant portion and a 200g retail vacuum pack, and we process accordingly.
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D1F3C] text-white text-sm font-semibold rounded-2xl hover:bg-[#1A5276] transition-colors"
-              >
+              <GlassLinkButton href="/contact" material="tinted" size="lg" className="rounded-2xl bg-[#0D1F3C] text-white hover:bg-[#1A5276]">
                 Discuss your processing requirements
                 <ArrowRight size={14} />
-              </Link>
+              </GlassLinkButton>
             </div>
 
             <div>
@@ -190,7 +187,7 @@ export default function ProcessingPage() {
                 We have experience supplying seafood to buyers across multiple international markets. Our processing and documentation practices are designed to meet the requirements of the markets we serve.
               </p>
               <p className="text-base text-white/60 leading-relaxed">
-                If you're an import buyer, speak to our team about product specifications, certifications, shelf-life, and documentation requirements. We can work with your freight forwarder or arrange export logistics.
+                If you&apos;re an import buyer, speak to our team about product specifications, certifications, shelf-life, and documentation requirements. We can work with your freight forwarder or arrange export logistics.
               </p>
             </div>
             <div className="space-y-3">

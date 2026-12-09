@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Send, CheckCircle } from "lucide-react";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 
 const buyerTypes = [
   "Restaurant / Hotel",
@@ -80,14 +82,15 @@ export default function ContactForm() {
           <label htmlFor="name" className="block text-sm font-semibold text-[#0D1F3C] mb-1.5">
             Full Name <span className="text-[#2980B9]">*</span>
           </label>
-          <input
+          <GlassInput
             id="name"
             name="name"
             type="text"
             required
             value={form.name}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl border border-[#C8E4F5] bg-white text-[#0D1F3C] text-sm focus:outline-none focus:border-[#2980B9] focus:ring-2 focus:ring-[#2980B9]/15 transition-all placeholder:text-[#0D1F3C]/30"
+            onValueChange={(value) => setForm((prev) => ({ ...prev, name: value }))}
+            className="w-full rounded-xl border border-[#C8E4F5] bg-white/70 dark:!border-[#C8E4F5] dark:!bg-white/70 dark:!text-[#0D1F3C]"
+            inputClassName="text-[#0D1F3C] placeholder:text-[#0D1F3C]/45 dark:!text-[#0D1F3C] dark:placeholder:!text-[#0D1F3C]/45"
             placeholder="Your full name"
           />
         </div>
@@ -95,13 +98,14 @@ export default function ContactForm() {
           <label htmlFor="company" className="block text-sm font-semibold text-[#0D1F3C] mb-1.5">
             Company Name
           </label>
-          <input
+          <GlassInput
             id="company"
             name="company"
             type="text"
             value={form.company}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl border border-[#C8E4F5] bg-white text-[#0D1F3C] text-sm focus:outline-none focus:border-[#2980B9] focus:ring-2 focus:ring-[#2980B9]/15 transition-all placeholder:text-[#0D1F3C]/30"
+            onValueChange={(value) => setForm((prev) => ({ ...prev, company: value }))}
+            className="w-full rounded-xl border border-[#C8E4F5] bg-white/70 dark:!border-[#C8E4F5] dark:!bg-white/70 dark:!text-[#0D1F3C]"
+            inputClassName="text-[#0D1F3C] placeholder:text-[#0D1F3C]/45 dark:!text-[#0D1F3C] dark:placeholder:!text-[#0D1F3C]/45"
             placeholder="Your company"
           />
         </div>
@@ -112,14 +116,15 @@ export default function ContactForm() {
           <label htmlFor="email" className="block text-sm font-semibold text-[#0D1F3C] mb-1.5">
             Email Address <span className="text-[#2980B9]">*</span>
           </label>
-          <input
+          <GlassInput
             id="email"
             name="email"
             type="email"
             required
             value={form.email}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl border border-[#C8E4F5] bg-white text-[#0D1F3C] text-sm focus:outline-none focus:border-[#2980B9] focus:ring-2 focus:ring-[#2980B9]/15 transition-all placeholder:text-[#0D1F3C]/30"
+            onValueChange={(value) => setForm((prev) => ({ ...prev, email: value }))}
+            className="w-full rounded-xl border border-[#C8E4F5] bg-white/70 dark:!border-[#C8E4F5] dark:!bg-white/70 dark:!text-[#0D1F3C]"
+            inputClassName="text-[#0D1F3C] placeholder:text-[#0D1F3C]/45 dark:!text-[#0D1F3C] dark:placeholder:!text-[#0D1F3C]/45"
             placeholder="email@company.com"
           />
         </div>
@@ -127,13 +132,14 @@ export default function ContactForm() {
           <label htmlFor="phone" className="block text-sm font-semibold text-[#0D1F3C] mb-1.5">
             Phone Number
           </label>
-          <input
+          <GlassInput
             id="phone"
             name="phone"
             type="tel"
             value={form.phone}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl border border-[#C8E4F5] bg-white text-[#0D1F3C] text-sm focus:outline-none focus:border-[#2980B9] focus:ring-2 focus:ring-[#2980B9]/15 transition-all placeholder:text-[#0D1F3C]/30"
+            onValueChange={(value) => setForm((prev) => ({ ...prev, phone: value }))}
+            className="w-full rounded-xl border border-[#C8E4F5] bg-white/70 dark:!border-[#C8E4F5] dark:!bg-white/70 dark:!text-[#0D1F3C]"
+            inputClassName="text-[#0D1F3C] placeholder:text-[#0D1F3C]/45 dark:!text-[#0D1F3C] dark:placeholder:!text-[#0D1F3C]/45"
             placeholder="+27 (0)__ ___ ____"
           />
         </div>
@@ -162,13 +168,14 @@ export default function ContactForm() {
           <label htmlFor="productInterest" className="block text-sm font-semibold text-[#0D1F3C] mb-1.5">
             Product Interest
           </label>
-          <input
+          <GlassInput
             id="productInterest"
             name="productInterest"
             type="text"
             value={form.productInterest}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl border border-[#C8E4F5] bg-white text-[#0D1F3C] text-sm focus:outline-none focus:border-[#2980B9] focus:ring-2 focus:ring-[#2980B9]/15 transition-all placeholder:text-[#0D1F3C]/30"
+            onValueChange={(value) => setForm((prev) => ({ ...prev, productInterest: value }))}
+            className="w-full rounded-xl border border-[#C8E4F5] bg-white/70 dark:!border-[#C8E4F5] dark:!bg-white/70 dark:!text-[#0D1F3C]"
+            inputClassName="text-[#0D1F3C] placeholder:text-[#0D1F3C]/45 dark:!text-[#0D1F3C] dark:placeholder:!text-[#0D1F3C]/45"
             placeholder="e.g. Cape Hake, Squid, Prawns..."
           />
         </div>
@@ -189,10 +196,12 @@ export default function ContactForm() {
         />
       </div>
 
-      <button
+      <GlassButton
         type="submit"
         disabled={loading}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#0D1F3C] text-white rounded-xl font-semibold text-sm hover:bg-[#1A5276] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+        material="tinted"
+        size="lg"
+        className="w-full sm:w-auto rounded-xl bg-[#0D1F3C] text-white hover:bg-[#1A5276] disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {loading ? (
           <>
@@ -208,7 +217,7 @@ export default function ContactForm() {
             <Send size={15} />
           </>
         )}
-      </button>
+      </GlassButton>
     </form>
   );
 }

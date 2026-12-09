@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Wrench, MessageSquare, RefreshCw, Globe, Phone, Users } from "lucide-react";
+import GlassLinkButton from "@/components/GlassLinkButton";
 import CTASection from "@/components/CTASection";
 import CertificationStrip from "@/components/CertificationStrip";
 
@@ -216,13 +216,10 @@ export default function AboutPage() {
               <p className="text-base text-[#0D1F3C]/65 leading-relaxed mb-8">
                 They work across purchasing, processing, and sales. The aim is straightforward: keep the supply consistent, keep the standards up, and maintain the customer relationships built over the years.
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D1F3C] text-white text-sm font-semibold rounded-2xl hover:bg-[#1A5276] transition-colors"
-              >
+              <GlassLinkButton href="/contact" material="tinted" size="lg" className="rounded-2xl bg-[#0D1F3C] text-white hover:bg-[#1A5276]">
                 Get in touch
                 <ArrowRight size={14} />
-              </Link>
+              </GlassLinkButton>
             </div>
           </div>
         </div>

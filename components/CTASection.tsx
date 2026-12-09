@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import GlassLinkButton from "@/components/GlassLinkButton";
 
 interface CTASectionProps {
   title: string;
@@ -54,13 +55,10 @@ export default function CTASection({
           {body}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            href={primaryHref}
-            className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm transition-colors ${styles.primary}`}
-          >
+          <GlassLinkButton href={primaryHref} material="tinted" size="lg" className={`rounded-xl ${styles.primary}`}>
             {primaryLabel}
             <ArrowRight size={16} />
-          </Link>
+          </GlassLinkButton>
           {secondaryLabel && secondaryHref && (
             <Link
               href={secondaryHref}
