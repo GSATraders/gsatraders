@@ -4,14 +4,14 @@ interface IconProps {
 }
 
 // SVG seafood icons. Replace with a real illustration set if available.
+// Fish face left and tails sit on the right, so the set reads consistently.
 function FishLargeIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 12C2 12 5 6 12 6C17 6 21 9 22 12C21 15 17 18 12 18C5 18 2 12 2 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M22 12L19 9V15L22 12Z" fill="currentColor" opacity="0.3"/>
-      <circle cx="8" cy="11" r="1" fill="currentColor"/>
-      <path d="M12 6V4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M14 6.5L15.5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M3 12C5 8.8 8.5 7.5 13 7.5C16.2 7.5 18.3 9.2 19.2 12C18.3 14.8 16.2 16.5 13 16.5C8.5 16.5 5 15.2 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M18.8 12L22 9V15L18.8 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M8.5 7.9L10 4.8H12.5L13.2 7.6" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+      <circle cx="6.5" cy="11" r="1" fill="currentColor"/>
     </svg>
   );
 }
@@ -19,14 +19,12 @@ function FishLargeIcon({ size = 24, className = "" }: IconProps) {
 function SquidIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="12" cy="7" rx="5" ry="4" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M7 10C7 10 5 12 5 15C5 17 6 19 6 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M17 10C17 10 19 12 19 15C19 17 18 19 18 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M9 11C9 11 8 14 8 17C8 19 9 21 9 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M15 11C15 11 16 14 16 17C16 19 15 21 15 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M11 11V18C11 19.5 11.5 21 12 21C12.5 21 13 19.5 13 18V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <circle cx="10" cy="6.5" r="0.75" fill="currentColor"/>
-      <circle cx="14" cy="6.5" r="0.75" fill="currentColor"/>
+      <path d="M12 3C9.8 3 8.5 5.5 8.5 8.5V13C8.5 14.5 10 15.5 12 15.5C14 15.5 15.5 14.5 15.5 13V8.5C15.5 5.5 14.2 3 12 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M8.6 9L6 11V13.5L8.6 12.5" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M15.4 9L18 11V13.5L15.4 12.5" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <circle cx="10.5" cy="9" r="0.8" fill="currentColor"/>
+      <circle cx="13.5" cy="9" r="0.8" fill="currentColor"/>
+      <path d="M10.5 15.5V20.5M12 15.5V21.5M13.5 15.5V20.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
     </svg>
   );
 }
@@ -34,13 +32,15 @@ function SquidIcon({ size = 24, className = "" }: IconProps) {
 function LobsterIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 18C9 18 7 16 7 14C7 12 8 11 8 10C8 9 7 8 6 8C5 8 4 9 4 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M12 18C15 18 17 16 17 14C17 12 16 11 16 10C16 9 17 8 18 8C19 8 20 9 20 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <ellipse cx="12" cy="13" rx="4" ry="6" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M10 7L9 4M14 7L15 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <circle cx="10" cy="10" r="0.75" fill="currentColor"/>
-      <circle cx="14" cy="10" r="0.75" fill="currentColor"/>
-      <path d="M9 15H15M9 17H15" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <ellipse cx="12" cy="13.5" rx="3.5" ry="5.5" stroke="currentColor" strokeWidth="1.5"/>
+      <path d="M9.5 10L6 8.5M14.5 10L18 8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M6 8.5C4.5 7.5 4 5.8 4.5 4.2C5.8 4.8 7 5.8 7.6 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M18 8.5C19.5 7.5 20 5.8 19.5 4.2C18.2 4.8 17 5.8 16.4 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M10.5 8L9.5 4.5M13.5 8L14.5 4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+      <path d="M9 13.5H15M9 16H15" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M9.5 19L12 21.5L14.5 19" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <circle cx="10.5" cy="10.5" r="0.8" fill="currentColor"/>
+      <circle cx="13.5" cy="10.5" r="0.8" fill="currentColor"/>
     </svg>
   );
 }
@@ -48,11 +48,11 @@ function LobsterIcon({ size = 24, className = "" }: IconProps) {
 function FlatfishIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="12" cy="13" rx="8" ry="5" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M4 10C4 10 3 8 3 6C4 7 6 8 8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M12 8V6M9 8.5L8 6M15 8.5L16 6" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-      <circle cx="8" cy="12" r="1" fill="currentColor"/>
-      <path d="M9 15C10 16 11 17 12 17C14 17 17 15.5 18 13.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M3 12C3.5 9.5 6.5 8.5 11 8.5C15.5 8.5 17.5 10 17.5 12C17.5 14 15.5 15.5 11 15.5C6.5 15.5 3.5 14.5 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M17.2 12L21 9.5V14.5L17.2 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <circle cx="7.5" cy="10.5" r="0.9" fill="currentColor"/>
+      <circle cx="10.5" cy="10.5" r="0.9" fill="currentColor"/>
+      <path d="M6 12.8H13.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
     </svg>
   );
 }
@@ -60,11 +60,10 @@ function FlatfishIcon({ size = 24, className = "" }: IconProps) {
 function GameFishIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M3 12C3 12 6 5 13 5C18 5 21 8 22 12C21 16 18 19 13 19C6 19 3 12 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M3 12L1 8V16L3 12Z" fill="currentColor" opacity="0.4"/>
-      <circle cx="9" cy="10.5" r="1.25" fill="currentColor"/>
-      <path d="M13 5V3M16 6L18 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M14 11H19M14 13H17" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M3 12C4 8 7.5 6.5 12 6.5C15 6.5 16.5 9 17 12C16.5 15 15 17.5 12 17.5C7.5 17.5 4 16 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M16.8 12L21 8.5V15.5L16.8 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M7.5 7.2L8.8 4.5L10.8 6.6" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+      <circle cx="6.5" cy="11" r="1" fill="currentColor"/>
     </svg>
   );
 }
@@ -72,10 +71,10 @@ function GameFishIcon({ size = 24, className = "" }: IconProps) {
 function MusselIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 4C5 6 4 9 4 12C4 16 7 20 12 20C17 20 20 16 20 12C20 9 19 6 16 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M8 4C10 3 14 3 16 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M7 8C6 9 6 10 6 12C6 15 8 18 12 18C16 18 18 15 18 12C18 10 18 9 17 8" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-      <path d="M12 20V22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M12 3C7.5 5 4.5 9 4.5 13.5C4.5 17.5 8 20.5 12 20.5C16 20.5 19.5 17.5 19.5 13.5C19.5 9 16.5 5 12 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M12 4.5C10.5 9 10.5 15 12 19.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+      <path d="M8 9.5C9 11 9.5 13 9.5 15.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6"/>
+      <path d="M16 9.5C15 11 14.5 13 14.5 15.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6"/>
     </svg>
   );
 }
@@ -83,11 +82,11 @@ function MusselIcon({ size = 24, className = "" }: IconProps) {
 function SardineIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 12C2 12 5 8 10 8C15 8 20 10 22 12C20 14 15 16 10 16C5 16 2 12 2 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M22 12L20 9.5V14.5L22 12Z" fill="currentColor" opacity="0.35"/>
-      <circle cx="7" cy="11.5" r="0.75" fill="currentColor"/>
-      <path d="M10 8L10 6M13 8.5L14 6.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-      <path d="M11 12H16M12 13.5H15" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M3.5 12C5.5 9.8 8.5 9.2 11.5 9.2C14.5 9.2 16 10.5 16.5 12C16 13.5 14.5 14.8 11.5 14.8C8.5 14.8 5.5 14.2 3.5 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M16.3 12L20 9.5V14.5L16.3 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <circle cx="6.5" cy="11.2" r="0.8" fill="currentColor"/>
+      <path d="M9.5 9.2L10.3 7.2H12.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M8.5 12.5H12.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
     </svg>
   );
 }
@@ -95,11 +94,11 @@ function SardineIcon({ size = 24, className = "" }: IconProps) {
 function WhiteFishIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 12C2 12 6 7 12 7C17 7 21 9.5 22 12C21 14.5 17 17 12 17C6 17 2 12 2 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M2 12L4 9V15L2 12Z" fill="currentColor" opacity="0.35"/>
-      <circle cx="8" cy="11" r="1" fill="currentColor"/>
-      <path d="M12 7V5M15 7.5L16.5 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M11 11.5C11 11.5 13 11 15 11.5M11 13C12 13.5 14 13.5 16 13" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M3 12C4.5 8.8 8 7.5 12 7.5C14.5 7.5 16 9 17 12C16 15 14.5 16.5 12 16.5C8 16.5 4.5 15.2 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M16.8 12L21 9.2V14.8L16.8 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M9 7.7L10.3 5.2H12.8" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+      <circle cx="6.5" cy="11" r="1" fill="currentColor"/>
+      <path d="M10 11.8C11 12.5 12.5 12.5 13.5 11.8" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
     </svg>
   );
 }
@@ -107,11 +106,10 @@ function WhiteFishIcon({ size = 24, className = "" }: IconProps) {
 function OtherFishIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 12C4 12 7 8 12 8C17 8 21 10 21 12C21 14 17 16 12 16C7 16 4 12 4 12Z" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M4 12L2 9V15L4 12Z" fill="currentColor" opacity="0.35"/>
-      <circle cx="9" cy="11" r="1" fill="currentColor"/>
-      <path d="M14 10C15 9.5 17 9.5 18 10.5M14 13C15 13.5 17 13.5 18 12.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-      <path d="M12 8V6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M3 12C5 10 8.5 9.2 12.5 9.2C15.5 9.2 17 10.5 17.5 12C17 13.5 15.5 14.8 12.5 14.8C8.5 14.8 5 14 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M17.2 12L21 9.5V14.5L17.2 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M10 9.4L11 7.2H13.2L13.5 9.2" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+      <circle cx="6.2" cy="11" r="0.9" fill="currentColor"/>
     </svg>
   );
 }
@@ -119,13 +117,11 @@ function OtherFishIcon({ size = 24, className = "" }: IconProps) {
 function FreshwaterIcon({ size = 24, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-      <path d="M3 13C3 13 6 8 11 8C15 8 19 10 21 13C19 16 15 18 11 18C6 18 3 13 3 13Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M3 13L1 10V16L3 13Z" fill="currentColor" opacity="0.35"/>
-      <circle cx="8" cy="12" r="1" fill="currentColor"/>
-      <path d="M13 8.5C14 8 16 8 17 8.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-      <path d="M5 19C6 20 8 21 10 20.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M3 19C4 20 2 21 3 22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M11 12H15M11 14H13" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M3 12C3.8 8.8 7 6.8 11.5 6.8C15.5 6.8 17.5 9 17.5 12C17.5 15 15.5 17.2 11.5 17.2C7 17.2 3.8 15.2 3 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M17.2 12L21 8.5V15.5L17.2 12Z" fill="currentColor" opacity="0.3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M10.5 7.1L12 4.8H14.8" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M9.5 8.8C8.8 10 8.8 14 9.5 15.2" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+      <circle cx="6" cy="11" r="1" fill="currentColor"/>
     </svg>
   );
 }
