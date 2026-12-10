@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Wrench, MessageSquare, RefreshCw, Globe, Phone, Users } from "lucide-react";
+import CurvedBannerEdges from "@/components/CurvedBannerEdges";
 import CTASection from "@/components/CTASection";
 import CertificationStrip from "@/components/CertificationStrip";
 
@@ -84,11 +85,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0" aria-hidden="true">
-          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
-            <path d="M0 56C240 8 420 8 600 40C780 72 960 88 1140 56C1260 36 1360 16 1440 24V96H0Z" fill="white" />
-          </svg>
-        </div>
+        <CurvedBannerEdges bottomColor="#FFFFFF" topOffset />
       </section>
 
       {/* ─── OUR STORY ─── */}
@@ -181,11 +178,7 @@ export default function AboutPage() {
 
       {/* ─── VALUES ─── */}
       <section className="relative overflow-hidden pt-28 pb-28 bg-[#0D1F3C]">
-        <div className="absolute inset-x-0 top-0" aria-hidden="true">
-          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
-            <path d="M0 0H1440V24C1360 16 1260 36 1140 56C960 88 780 72 600 40C420 8 240 8 0 56V0Z" fill="#FAFCFE" />
-          </svg>
-        </div>
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#93C4E0] mb-3">
@@ -210,11 +203,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0" aria-hidden="true">
-          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
-            <path d="M0 56C240 8 420 8 600 40C780 72 960 88 1140 56C1260 36 1360 16 1440 24V96H0Z" fill="#EBF5FB" />
-          </svg>
-        </div>
+        <CurvedBannerEdges topColor="#FAFCFE" bottomColor="#EBF5FB" />
       </section>
 
       {/* ─── CERTIFICATIONS ─── */}

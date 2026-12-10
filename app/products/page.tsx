@@ -5,6 +5,7 @@ import ProductCategoryCard from "@/components/ProductCategoryCard";
 import CTASection from "@/components/CTASection";
 import ProductImageCarousel from "@/components/ProductImageCarousel";
 import { productCategories } from "@/lib/products";
+import CurvedBannerEdges from "@/components/CurvedBannerEdges";
 
 export const metadata: Metadata = {
   title: "Seafood product range: wholesale, processing, and export",
@@ -38,11 +39,7 @@ export default function ProductsPage() {
             </p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0" aria-hidden="true">
-          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
-            <path d="M0 56C240 8 420 8 600 40C780 72 960 88 1140 56C1260 36 1360 16 1440 24V96H0Z" fill="#EBF5FB" />
-          </svg>
-        </div>
+        <CurvedBannerEdges bottomColor="#EBF5FB" topOffset />
       </section>
 
       {/* ─── AVAILABILITY NOTICE ─── */}
