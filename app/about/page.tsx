@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Wrench, MessageSquare, RefreshCw, Globe, Phone, Users } from "lucide-react";
+import { Wrench, MessageSquare, RefreshCw, Globe, Phone, Users } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import CertificationStrip from "@/components/CertificationStrip";
 
@@ -180,57 +179,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ─── THE NEXT GENERATION ─── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="aspect-[3/4] rounded-3xl overflow-hidden relative">
-                <Image
-                  src="/images/facility/fleet-trucks.jpg"
-                  alt="GSA Traders delivery fleet, Cape Town"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="mt-10 aspect-[3/4] rounded-3xl overflow-hidden relative">
-                <Image
-                  src="/images/facility/facility-exterior-2.jpg"
-                  alt="GSA Traders facility, Cape Town"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold tracking-widest uppercase text-[#2980B9] mb-3">
-                The next generation
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#0D1F3C] tracking-tight mb-5">
-                Franco and Giovanni Asaro
-              </h2>
-              <p className="text-base text-[#0D1F3C]/65 leading-relaxed mb-5">
-                Franco and Giovanni Asaro grew up in and around the business. They know the product categories, the suppliers, the customers and the standards the business has been known for.
-              </p>
-              <p className="text-base text-[#0D1F3C]/65 leading-relaxed mb-8">
-                They work across purchasing, processing, and sales. The aim is straightforward: keep the supply consistent, keep the standards up, and maintain the customer relationships built over the years.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D1F3C] text-white text-sm font-semibold rounded-2xl hover:bg-[#1A5276] transition-colors"
-              >
-                Get in touch
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ─── VALUES ─── */}
-      <section className="py-20 bg-[#0D1F3C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden pt-28 pb-28 bg-[#0D1F3C]">
+        <div className="absolute inset-x-0 top-0" aria-hidden="true">
+          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
+            <path d="M0 0H1440V24C1360 16 1260 36 1140 56C960 88 780 72 600 40C420 8 240 8 0 56V0Z" fill="#FAFCFE" />
+          </svg>
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#93C4E0] mb-3">
               How we work
@@ -253,6 +209,11 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-0" aria-hidden="true">
+          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
+            <path d="M0 56C240 8 420 8 600 40C780 72 960 88 1140 56C1260 36 1360 16 1440 24V96H0Z" fill="#EBF5FB" />
+          </svg>
         </div>
       </section>
 
