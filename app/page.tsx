@@ -11,6 +11,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import ProductCategoryCard from "@/components/ProductCategoryCard";
+import CurvedBannerEdges from "@/components/CurvedBannerEdges";
 import CTASection from "@/components/CTASection";
 import CertificationStrip from "@/components/CertificationStrip";
 import TrustBadge from "@/components/TrustBadge";
@@ -111,11 +112,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0" aria-hidden="true">
-          <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12 md:h-20">
-            <path d="M0 56C240 8 420 8 600 40C780 72 960 88 1140 56C1260 36 1360 16 1440 24V96H0Z" fill="white"/>
-          </svg>
-        </div>
+        <CurvedBannerEdges bottomColor="#FFFFFF" topOffset />
       </section>
 
       {/* ─── TRUST MARKERS ─── */}
